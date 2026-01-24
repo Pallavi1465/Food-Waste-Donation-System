@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | FoodShare</title>
+  <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">🍱 Food<span>Share</span></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="feed.html">Find Food</a></li>
+        <li><a href="request.html">Request</a></li>
+        <li><a href="admin.html" class="active">Admin</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Dashboard -->
+  <section class="dashboard">
+    <h1>Admin Dashboard</h1>
+    <p class="subtitle">View and manage all food donations and requests.</p>
+
+    <div class="tabs">
+      <button class="tab-btn active" id="donationsTab">Donations</button>
+      <button class="tab-btn" id="requestsTab">Requests</button>
+    </div>
+
+
+
+
+    <!-- Donations Table -->
+    <div class="table-container" id="donationsTable">
+      <h2>Donation Entries</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Food Type</th>
+            <th>Quantity</th>
+            <th>Address</th>
+            <th>Receiver / Delivery</th>
+            <th>AI Status</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="donationData"></tbody>
+      </table>
+    </div>
+
+    <!-- Requests Table -->
+    <div class="table-container hidden" id="requestsTable">
+      <h2>Food Request Entries</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>NGO</th>
+            <th>Phone</th>
+            <th>Food Type</th>
+            <th>Quantity</th>
+            <th>Address</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody id="requestData"></tbody>
+      </table>
+    </div>
+
+    <button id="clearData" class="btn clear-btn">Clear All Data</button>
+  </section>
+  </table>
+  <footer>
+    <p>© 2025 FoodShare | Connecting Donors & Receivers</p>
+  </footer>
+
+  <script src="admin.js"></script>
+</body>
+
+</html>

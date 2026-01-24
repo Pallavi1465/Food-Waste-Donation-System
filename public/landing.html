@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Food Waste Donation | Welcome</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      font-family: "Poppins", sans-serif;
+      color: #333;
+      overflow-x: hidden;
+      background-color: #fff8f0;
+    }
+
+    /* Background with food pattern (soft opacity) */
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://img.freepik.com/free-vector/hand-drawn-food-pattern-background_23-2150531088.jpg') center/cover no-repeat;
+      opacity: 0.08;
+      z-index: 0;
+    }
+
+    .container-box {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #CD6688;
+      margin-bottom: 15px;
+      animation: fadeInDown 1s ease;
+    }
+
+    p {
+      font-size: 1.15rem;
+      color: #555;
+      max-width: 700px;
+      margin-bottom: 40px;
+      animation: fadeInUp 1.2s ease;
+    }
+
+    .role-buttons {
+      display: flex;
+      gap: 25px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .role-btn {
+      background: linear-gradient(135deg, #ff8c42, #ff6f00);
+      color: white;
+      border: none;
+      padding: 14px 40px;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 6px 15px rgba(255, 140, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .role-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(255, 111, 0, 0.4);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      text-align: center;
+      width: 100%;
+      font-size: 0.9rem;
+      color: #777;
+    }
+
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Subtle animation for icons in background */
+    .floating-icon {
+      position: absolute;
+      width: 60px;
+      opacity: 0.1;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="background"></div>
+
+  <!-- Floating Icons -->
+  <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" class="floating-icon" style="top:10%; left:10%; animation-delay:0s;">
+  <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" class="floating-icon" style="top:20%; right:10%; animation-delay:2s;">
+  <img src="https://cdn-icons-png.flaticon.com/512/2909/2909761.png" class="floating-icon" style="bottom:15%; left:20%; animation-delay:4s;">
+  <img src="https://cdn-icons-png.flaticon.com/512/3175/3175190.png" class="floating-icon" style="bottom:10%; right:15%; animation-delay:6s;">
+
+  <div class="container-box">
+    <h1>Join the Food Waste Donation Movement 🍲</h1>
+    <p>Let’s fight hunger together. Donate your surplus food or request a meal — every plate shared is a smile earned.</p>
+
+    <div class="role-buttons">
+      <a href="signup.html" class="role-btn" style="text-decoration: none;">Sign Up</a>
+      <a href="login.html" class="role-btn" style="text-decoration: none;">Login</a>
+    </div>
+  </div>
+
+  <footer>© 2025 Food Waste Donation | Built with 💛 to Feed Hope</footer>
+
+  <script>
+    // Redirect to signup/login instead of role selection
+  </script>
+</body>
+</html>

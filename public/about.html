@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | Food Waste Donation System</title>
+  <link rel="stylesheet" href="about.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">🍱 Food<span>Share</span></div>
+      <button class="menu-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav"
+        aria-haspopup="true">☰</button>
+      <ul id="mainNav" class="nav-links" role="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="request.html">Request</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero-section">
+    <div class="hero-wrap container">
+      <div class="hero-content">
+        <h1>About FoodShare</h1>
+        <p>Fighting hunger, reducing waste, building resilient communities.</p>
+        <div class="hero-ctas">
+          <a href="donate.html" class="btn primary">Donate Now</a>
+          <a href="request.html" class="btn secondary">Request Food</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="images/about-hero.jpg" alt="Volunteers delivering food" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </section>
+
+  <!-- Mission Section -->
+  <section class="mission-section">
+    <div class="container mission-grid">
+      <div class="mission-card">
+        <h2>🎯 Our Mission</h2>
+        <p>To bridge the gap between food surplus and food scarcity by creating a seamless platform that connects donors
+          with recipients, reducing food waste while feeding those in need.</p>
+      </div>
+
+      <div class="vision-card">
+        <h2>👁️ Our Vision</h2>
+        <p>A world where no edible food is wasted and no one goes hungry. We envision a community-driven movement that
+          transforms excess into opportunity.</p>
+      </div>
+
+      <div class="values-card">
+        <h2>💚 Our Values</h2>
+        <ul>
+          <li><strong>Compassion:</strong> We care about those in need</li>
+          <li><strong>Sustainability:</strong> Reducing waste for a better planet</li>
+          <li><strong>Transparency:</strong> Trust and accountability in all actions</li>
+          <li><strong>Community:</strong> Together, we make a greater impact</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Impact Stats -->
+  <section class="impact-section">
+    <div class="container">
+      <h2>Our Impact</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <h3 id="donationCount">0</h3>
+          <p>Donations Made</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="requestCount">0</h3>
+          <p>Requests Fulfilled</p>
+        </div>
+        <div class="stat-card">
+          <h3>500+</h3>
+          <p>Lives Impacted</p>
+        </div>
+        <div class="stat-card">
+          <h3>50+</h3>
+          <p>NGO Partners</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Team Section -->
+  <section class="team-section">
+    <div class="container">
+      <h2>Meet Our Team</h2>
+      <p class="section-subtitle">Passionate individuals working towards zero food waste</p>
+
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="member-avatar">👩‍💼</div>
+          <h3>Pallavi Rana</h3>
+          <p class="role">Founder & CEO</p>
+          <p class="bio">Passionate about sustainability and community welfare. Leading the FoodShare movement.</p>
+        </div>
+
+        <div class="team-member">
+          <div class="member-avatar">👨‍💻</div>
+          <h3>Tech Team</h3>
+          <p class="role">Development & Operations</p>
+          <p class="bio">Building scalable solutions to connect donors with recipients seamlessly.</p>
+        </div>
+
+        <div class="team-member">
+          <div class="member-avatar">🤝</div>
+          <h3>Community</h3>
+          <p class="role">Volunteers & Partners</p>
+          <p class="bio">Hundreds of volunteers making daily impact in communities.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="testimonials-section">
+    <div class="container">
+      <h2>Stories That Inspire</h2>
+      <p class="section-subtitle">Real impact from donors, volunteers and partner NGOs</p>
+      <div class="testimonials-grid">
+        <div class="testimonial">
+          <p class="quote">"FoodShare helped us receive regular meals for our community shelter. The process is simple
+            and reliable."</p>
+          <p class="who">— Shelter Coordinator, Hope Home</p>
+        </div>
+        <div class="testimonial">
+          <p class="quote">"We reduced kitchen waste by 80% after registering as a partner. Volunteers are prompt and
+            caring."</p>
+          <p class="who">— Chef, Community Kitchen</p>
+        </div>
+        <div class="testimonial">
+          <p class="quote">"Donating leftover food after events is now part of our routine thanks to FoodShare."</p>
+          <p class="who">— Event Organizer, GreenFest</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq-section">
+    <div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <button class="faq-q">How do I donate food?</button>
+          <div class="faq-a">Use the Donate form to list items. Volunteers will contact you for pickup.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Can I request for a community?</button>
+          <div class="faq-a">Yes — NGOs and community organizers can submit requests through our Request form.</div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">Is the food safety checked?</button>
+          <div class="faq-a">We follow safety guidelines for perishable and cooked food; volunteers are trained for safe
+            handling.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How We Work -->
+  <section class="how-section">
+    <div class="container">
+      <h2>How We Work</h2>
+      <div class="process-grid">
+        <div class="process-step">
+          <div class="step-number">1</div>
+          <h3>Donation Listing</h3>
+          <p>Donors register available food through our simple online form.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">2</div>
+          <h3>Request Matching</h3>
+          <p>NGOs and communities post their needs on our platform.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">3</div>
+          <h3>Volunteer Pickup</h3>
+          <p>Our trained volunteers coordinate safe pickup and delivery.</p>
+        </div>
+        <div class="process-step">
+          <div class="step-number">4</div>
+          <h3>Distribution</h3>
+          <p>Food reaches those in need within hours of donation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section">
+    <h2>Join the FoodShare Movement</h2>
+    <p>Be part of the solution. Start donating or requesting food today.</p>
+    <div class="cta-buttons">
+      <a href="donate.html" class="btn primary">Donate Now</a>
+      <a href="request.html" class="btn secondary">Request Food</a>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 FoodShare | Connecting Donors & Receivers</p>
+  </footer>
+
+  <script src="about.js"></script>
+  <script src="js/site.js"></script>
+</body>
+
+</html>

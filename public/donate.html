@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Donate Food | Food Waste Donation System</title>
+  <link rel="stylesheet" href="donate.css">
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">🍱 Food<span>Share</span></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="donate.html" class="active">Donate</a></li>
+        <li><a href="feed.html">Find Food</a></li>
+        <li><a href="request.html">Request</a></li>
+        <li><a href="admin.html">Admin</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+
+  <section class="donate-section">
+    <div class="form-container">
+      <h1>🍲 Donate Food</h1>
+      <p class="subtitle">Fill in the details below to share your extra food and feed someone in need.</p>
+
+      <form id="donationForm">
+        <label for="donorName">Full Name</label>
+        <input type="text" id="donorName" placeholder="Enter your name" required>
+
+        <label for="email">Email</label>
+        <input type="email" id="email" placeholder="Enter your email" required>
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+        <label for="foodType">Type of Food</label>
+        <select id="foodType" required>
+          <option value="">Select Food Type</option>
+          <option>Cooked Food</option>
+          <option>Packaged Food</option>
+          <option>Groceries</option>
+          <option>Fruits & Vegetables</option>
+        </select>
+
+        <label for="quantity">Quantity (approx)</label>
+        <input type="text" id="quantity" placeholder="e.g. 5 plates, 3 kg" required>
+
+        <label for="address">Pickup Address</label>
+        <textarea id="address" rows="3" placeholder="Enter pickup location" required></textarea>
+
+        <label>Upload Food Image</label>
+        <input type="file" id="foodImage" name="foodImage" accept="image/*" required>
+
+
+        <button type="submit" class="btn">Submit Donation</button>
+      </form>
+
+      <p id="successMsg" class="hidden">✅ Thank you! Your donation has been recorded.</p>
+      Success Modal
+      <div id="donationModal" class="donation-modal hidden" aria-hidden="true">
+        <div class="donation-modal-overlay"></div>
+        <div class="donation-modal-body" role="dialog" aria-modal="true" aria-labelledby="donationModalTitle">
+          <button class="donation-modal-close" id="modalCloseBtn" title="Close">×</button>
+          <div class="donation-modal-content">
+            <div class="donation-check">✓</div>
+            <h2 id="donationModalTitle">Donation Submitted</h2>
+            <p id="donationSummary">Thank you — we received your donation request. Our volunteer will contact you soon.
+            </p>
+            <div class="donation-actions">
+              <a href="index.html" class="btn action">Go to Home</a>
+              <button id="submitAnother" class="btn action alt">Submit Another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </section>
+
+  <footer>
+    <p>© 2025 FoodShare | Connecting Donors & Receivers</p>
+  </footer>
+  <script src="donate.js"></script>
+</body>
+
+</html>

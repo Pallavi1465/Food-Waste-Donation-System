@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Request Food | Food Waste Donation System</title>
+  <link rel="stylesheet" href="request.css">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">🍱 Food<span>Share</span></div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="feed.html">Find Food</a></li>
+        <li><a href="request.html" class="active">Request</a></li>
+        <li><a href="admin.html">Admin</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Request Form Section -->
+  <section class="form-section">
+    <div class="form-container">
+      <h2>Request Food Donation</h2>
+      <p>Need food for your NGO or community? Fill in your details below.</p>
+
+      <form id="requestForm" method="POST">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your full name" required>
+
+        <label for="ngo">NGO Name</label>
+        <input type="text" id="ngo" placeholder="Enter NGO name">
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+        <label for="address">Address</label>
+        <textarea id="address" placeholder="Enter your address" rows="3" required></textarea>
+
+        <label for="foodType">Food Type</label>
+        <input type="text" id="foodType" placeholder="Ex: Cooked rice, fruits..." required>
+
+        <label for="quantity">Quantity Needed</label>
+        <input type="text" id="quantity" placeholder="Ex: 10 plates, 5kg..." required>
+
+        <button type="submit" class="btn">Submit Request</button>
+        <p id="msg"></p>
+      </form>
+      <!-- Success Modal -->
+      <div id="requestModal" class="request-modal hidden" aria-hidden="true">
+        <div class="request-modal-overlay"></div>
+        <div class="request-modal-body" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+          <button class="request-modal-close" id="reqModalCloseBtn" title="Close">×</button>
+          <div class="request-modal-content">
+            <div class="request-check">✓</div>
+            <h2 id="requestModalTitle">Request Submitted</h2>
+            <p id="requestSummary">Thanks — your request has been received. We'll get back to you shortly.</p>
+            <div class="request-actions">
+              <a href="index.html" class="btn action">Go to Home</a>
+              <button id="submitAnotherReq" class="btn action alt">Submit Another</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 FoodShare | Connecting Donors & Receivers</p>
+  </footer>
+
+  <script src="request.js"></script>
+</body>
+
+</html>

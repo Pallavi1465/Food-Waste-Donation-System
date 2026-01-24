@@ -1,0 +1,1 @@
+This temporary file notes we attempted to patch contact.html to add aria-expanded and mainNav id. If apply_patch fails again we will advise manual edit.

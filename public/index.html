@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Food Waste Donation System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">🍱 Food<span>Share</span></div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Home</a></li>
+        <li><a href="donate.html">Donate</a></li>
+        <li><a href="feed.html">Find Food</a></li> <!-- New Link -->
+        <li><a href="request.html">Request</a></li>
+        <li><a href="admin.html">Admin</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div id="authButtons" style="display: flex; gap: 10px; align-items: center;">
+        <span id="userName" style="color: #333; margin-right: 10px;"></span>
+        <a href="login.html" id="loginBtn" class="btn"
+          style="padding: 8px 20px; background-color: #667eea; color: white; border-radius: 5px; text-decoration: none;">Login</a>
+        <button id="logoutBtn" onclick="logout()" class="btn"
+          style="padding: 8px 20px; background-color: #f1c40f; color: #333; border: none; border-radius: 5px; cursor: pointer; font-weight: 600; display: none;">Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1 class="fade-in">Don’t Waste Food, <br><span>Share It</span> 🍛</h1>
+      <p class="slide-up">Join our mission to reduce food waste and feed the needy.
+        Every small contribution makes a big difference.</p>
+      <a href="donate.html" class="btn bounce">Donate Now</a>
+    </div>
+
+    <div class="hero-image">
+      <img src="images/image.png" alt="Food Donation">
+    </div>
+  </section>
+
+
+
+  <!-- Urgent Needs Section -->
+  <section id="urgent-needs" class="info" style="display: none; background-color: #ffeaea6b;">
+    <h2 style="color: #c0392b;">🚨 Urgent Needs</h2>
+    <p>Help these people immediately by donating food.</p>
+    <div class="urgent-grid" id="urgentContainer">
+      <!-- Requests will load here -->
+    </div>
+  </section>
+
+  <!-- Info Section -->
+  <section class="info">
+    <h2>How It Works</h2>
+    <div class="steps">
+      <div class="card fade-in">
+        <img src="images/donate.svg" alt="Donate Food">
+        <h3>1. Donate Food</h3>
+        <p>Fill out a simple form to share your leftover food safely.</p>
+      </div>
+      <div class="card fade-in">
+        <img src="images/delivery.svg" alt="Delivery">
+        <h3>2. Pickup & Delivery</h3>
+        <p>Our volunteers collect and deliver food to nearby NGOs.</p>
+      </div>
+      <div class="card fade-in">
+        <img src="images/serve.svg" alt="Serve">
+        <h3>3. Serve the Needy</h3>
+        <p>Your contribution brings smiles to hundreds of hungry people.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 FoodShare | Connecting Donors & Receivers</p>
+  </footer>
+
+  <script src="js/site.js"></script>
+  <script>
+    // Check if user is logged in
+    window.addEventListener('load', () => {
+      const token = localStorage.getItem('token');
+      const user = localStorage.getItem('user');
+      const loginBtn = document.getElementById('loginBtn');
+      const logoutBtn = document.getElementById('logoutBtn');
+      const userName = document.getElementById('userName');
+
+      if (token && user) {
+        try {
+          const userData = JSON.parse(user);
+          loginBtn.style.display = 'none';
+          logoutBtn.style.display = 'block';
+          userName.textContent = `Welcome, ${userData.name}!`;
+        } catch (e) {
+          console.error('Error parsing user data');
+        }
+      } else {
+        loginBtn.style.display = 'block';
+        logoutBtn.style.display = 'none';
+        userName.textContent = '';
+      }
+
+      // Load Urgent Needs
+      loadUrgentNeeds();
+    });
+
+    async function loadUrgentNeeds() {
+      try {
+        const res = await fetch('/api/requests?status=open');
+        const requests = await res.json();
+
+        const container = document.getElementById('urgentContainer');
+        const section = document.getElementById('urgent-needs');
+
+        if (requests.length > 0) {
+          section.style.display = 'block'; // Show section only if data exists
+
+          container.innerHTML = requests.slice(0, 3).map(r => `
+            <div class="request-card fade-in show">
+              <h3>${r.need} <span class="tag">Urgent</span></h3>
+              <p><strong>Location:</strong> ${r.address}</p>
+              <p><strong>Contact:</strong> ${r.name}</p>
+              <a href="donate.html" class="btn-donate-now">Donate for this</a>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        console.error("Error loading requests", err);
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      window.location.href = 'index.html';
+    }
+
+    // Fade-in on scroll animation
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('show');
+        }
+      });
+    });
+
+    const hiddenElements = document.querySelectorAll('.fade-in');
+    hiddenElements.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+
+</html>

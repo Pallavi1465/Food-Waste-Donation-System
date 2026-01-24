@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - FoodShare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #F9F5F0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('https://img.freepik.com/free-vector/hand-drawn-food-pattern-background_23-2150531088.jpg') center/cover no-repeat;
+      opacity: 0.08;
+      z-index: 0;
+    }
+
+    .floating-icon {
+      position: fixed;
+      width: 60px;
+      opacity: 0.1;
+      animation: float 8s ease-in-out infinite;
+      z-index: 0;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-15px);
+      }
+    }
+
+    .container {
+      background: white;
+      padding: 50px 40px;
+      border-radius: 15px;
+      box-shadow: 0 15px 40px rgba(90, 150, 144, 0.2);
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      text-align: center;
+      color: #5A9690;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #999;
+      margin-bottom: 30px;
+      font-size: 14px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      color: #333;
+      font-weight: 600;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      transition: border-color 0.3s;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #5A9690;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(135deg, #5A9690 0%, #3d6b64 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: transform 0.2s, box-shadow 0.3s;
+    }
+
+    .btn-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(90, 150, 144, 0.3);
+    }
+
+    .message {
+      margin-bottom: 15px;
+      padding: 12px;
+      border-radius: 6px;
+      text-align: center;
+      font-size: 14px;
+    }
+
+    .error {
+      background-color: #f8d7da;
+      color: #721c24;
+    }
+
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .footer-link {
+      text-align: center;
+      margin-top: 20px;
+      color: #666;
+      font-size: 14px;
+    }
+
+    .footer-link a {
+      color: #5A9690;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-link a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="background"></div>
+
+  <!-- Floating Icons -->
+  <img src="https://cdn-icons-png.flaticon.com/512/3075/3075977.png" class="floating-icon"
+    style="top:10%; left:10%; animation-delay:0s;">
+  <img src="https://cdn-icons-png.flaticon.com/512/1046/1046784.png" class="floating-icon"
+    style="top:20%; right:10%; animation-delay:2s;">
+  <img src="https://cdn-icons-png.flaticon.com/512/2909/2909761.png" class="floating-icon"
+    style="bottom:15%; left:20%; animation-delay:4s;">
+  <img src="https://cdn-icons-png.flaticon.com/512/3175/3175190.png" class="floating-icon"
+    style="bottom:10%; right:15%; animation-delay:6s;">
+
+  <div class="container">
+    <h1>Welcome Back</h1>
+    <p class="subtitle">Login to your FoodShare account</p>
+
+    <div id="message"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Enter your password" required>
+      </div>
+
+      <button type="submit" class="btn-submit">Login</button>
+    </form>
+
+    <div class="footer-link">
+      Don't have an account? <a href="signup.html">Sign up here</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value;
+      const messageDiv = document.getElementById('message');
+
+      if (!email || !password) {
+        messageDiv.innerHTML = '<div class="message error">Please fill all fields</div>';
+        return;
+      }
+
+      try {
+        const response = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password })
+        });
+        const data = await response.json();
+
+        if (response.ok) {
+          messageDiv.innerHTML = '<div class="message success">✓ Login successful! Redirecting...</div>';
+          localStorage.setItem('token', data.token);
+          localStorage.setItem('user', JSON.stringify(data.user));
+
+          // Redirect based on role
+          setTimeout(() => {
+            if (data.user.role === 'admin') window.location.href = 'admin.html';
+            else if (data.user.role === 'receiver') window.location.href = 'feed.html';
+            else window.location.href = 'donate.html'; // default for donor
+          }, 1500);
+        } else {
+          messageDiv.innerHTML = `<div class="message error">✗ ${data.error || 'Login failed'}</div>`;
+        }
+      } catch (err) {
+        messageDiv.innerHTML = '<div class="message error">✗ Connection error. Please try again.</div>';
+      }
+    });
+  </script>
+</body>
+
+</html>

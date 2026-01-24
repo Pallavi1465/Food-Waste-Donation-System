@@ -1,0 +1,160 @@
+/* General Styling */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background-color: #F9F5F0;
+  color: #333;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #5A9690;
+  color: white;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 50px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.logo span {
+  color: #f1c40f;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.nav-links li a:hover,
+.nav-links li a.active {
+  color: #f1c40f;
+}
+
+/* Form Section */
+.form-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 90vh;
+  background-color: #F9F5F0;
+  padding: 40px 20px;
+}
+
+.form-container {
+  background-color: white;
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  width: 400px;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(20px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+.form-container h2 {
+  color: #A376A2;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.form-container p {
+  text-align: center;
+  font-size: 15px;
+  color: #555;
+  margin-bottom: 25px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 18px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: 'Poppins', sans-serif;
+  transition: 0.3s;
+}
+
+input:focus, textarea:focus {
+  border-color: #5A9690;
+  outline: none;
+}
+
+/* Button */
+.btn {
+  background-color: #f1c40f;
+  color: #333;
+  padding: 12px;
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #fff;
+  color: #f1c40f;
+  transform: scale(1.05);
+}
+
+/* Message */
+#msg {
+  text-align: center;
+  color: green;
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 18px 12px;
+  background-color: #F9F5F0;
+  color: black;
+  font-weight: bold;
+}
+
+/* Request modal (similar to donate modal) */
+.request-modal { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; z-index: 1200; }
+.request-modal.hidden { display: none; }
+.request-modal-overlay { position: absolute; inset:0; background: rgba(0,0,0,0.45); backdrop-filter: blur(3px); }
+.request-modal-body { position: relative; max-width: 520px; width: calc(100% - 40px); margin: 20px; z-index: 2; }
+.request-modal-content { background: linear-gradient(180deg,#fff 0%, #fbfbfb 100%); padding: 28px 30px; border-radius: 12px; box-shadow: 0 20px 50px rgba(10,20,30,0.15); text-align: center; }
+.request-check { width: 70px; height: 70px; line-height: 70px; margin: 0 auto 10px auto; background: #27ae60; color: white; font-size: 36px; border-radius: 50%; box-shadow: 0 6px 18px rgba(39,174,96,0.3); }
+.request-modal-content h2 { color: #333; margin: 10px 0 6px; }
+.request-modal-content p { color: #555; margin-bottom: 18px; }
+.request-actions { display:flex; gap:12px; justify-content:center; margin-top:12px; }
+.request-actions .action { padding:10px 18px; border-radius:8px; text-decoration:none; }
+.request-actions .action.alt { background: transparent; border: 2px solid #5A9690; color: #5A9690; }
+.request-actions .action { background:#5A9690; color:white; font-weight:700; }
+.request-modal-close { position:absolute; right:10px; top:10px; background:transparent; border:none; font-size:22px; cursor:pointer; color:#666; }
+
+@media (max-width:480px){ .request-modal-content{ padding:20px } .request-check{ width:60px;height:60px;line-height:60px } .request-actions{ flex-direction:column } .request-actions .action{ width:100% } }
